@@ -62,7 +62,7 @@ To test the WebSocket endpoints, a websocket's client such as [websocat](https:/
 
 The endpoint is secured with the same OIDC token and the request must have the `admin` role to access it.
 
-### WebSocket Non-Reactive (Working)
+### WebSocket Non-Reactive (Working as before)
 This example successfully propagates the OIDC token to the REST endpoint
 ```shell script
 # Retrieve an access token for the admin user.
@@ -84,7 +84,7 @@ What is my user id?
 Your user id is 5.
 ```
 
-### WebSocket Reactive with Uni (Working)
+### WebSocket Reactive with Uni (Working as before)
 This example also successfully propagates the OIDC token to the REST endpoint.
 ```shell script
 # Retrieve an access token for the admin user.
@@ -106,7 +106,7 @@ What is my user id?
 Your user id is 5.
 ```
 
-### WebSocket Reactive with Multi (Not Working)
+### WebSocket Reactive with Multi (Working now)
 
 This example fails to propagate the OIDC token to the REST endpoint. The token appears to be null or nonexistent.
 ```shell script
@@ -126,56 +126,16 @@ websocat ws://localhost:8081//websocket-reactive-multi/to/rest -H "Authorization
 ```
 Connection opened in WebSocketReactiveMultiEndpoint_Subclass
 What is my user id?
-I
-'m
- sorry
-,
- but
- the
+Your
  user
  ID
- could
- not
- be
- retrieved
- at
- this
- time
+ is
+ 
+5
 .
 
 ```
-**Logs during interaction** :
-```
-INFO  [poc.DemoTools] (vert.x-worker-thread-1) Request to findValue from user 'io.quarkus.security.runtime.AnonymousIdentityProvider$1@57ad230f' with roles '[]'
-org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Unauthorized, status code 401' when invoking REST Client method: 'poc.ResourceClient#findValue'
-        at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:205)
-        at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:329)
-        at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
-        at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
-        at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
-        at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
-        at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
-        at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
-        at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
-        at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
-        at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
-        at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
-        at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:569)
-        at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
-        at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
-        at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
-        at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: jakarta.ws.rs.WebApplicationException: Unauthorized, status code 401
-        at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
-        at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:54)
-        at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:21)
-        at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:10)
-        at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
-        at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
-        ... 14 more
-io.vertx.core.http.HttpClosedException: Connection was closed
 
-```
 
 ## Keycloak Configuration
 
